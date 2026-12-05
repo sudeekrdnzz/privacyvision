@@ -1,6 +1,4 @@
-# privacyvision
-YZM209 Sayısal Görüntü İşleme – Görüntülerde kişisel veri tespiti ve gizlenmesi
-# PrivacyVision – Görüntülerde Kişisel Verilerin Otomatik Tespiti ve Gizlenmesi
+
 
 **Ders:** YZM209 – Sayısal Görüntü İşleme
 **Öğrenci:** Sude Karadeniz (251478046)
