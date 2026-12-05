@@ -1,4 +1,4 @@
-
+# PrivacyVision – Görüntülerde Kişisel Verilerin Otomatik Tespiti ve Gizlenmesi
 
 **Ders:** YZM209 – Sayısal Görüntü İşleme
 **Öğrenci:** Sude Karadeniz (251478046)
