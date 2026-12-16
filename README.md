@@ -13,6 +13,9 @@ OCR (Tesseract), yüz tespiti (OpenCV) ve regex tabanlı sınıflandırma birlik
 - `src/pilot.py` – OCR + regex ve yüz tespitini çalıştırır, Precision / Recall / F1 / IoU hesaplar
 - `results/summary.csv` – Pilot deney sonuçları
 - `results/` – Örnek çıktı görselleri
+- `src/privacyvision.py` – Uçtan uca akış: görüntü → tespit → maskeleme
+- `src/week2.py` – Hafta 2 deneyleri (Haar–YuNet, ön işleme × regex, sızıntı testi)
+- `models/` – YuNet yüz tespit modeli (OpenCV Zoo)
 
 ## Kurulum
 1. Python 3.13
@@ -35,6 +38,6 @@ Sentetik veri sabit seed ile üretildiği için aynı komutla yeniden oluşturul
 
 ## İlerleme
 - [x] Hafta 1: Veri kaynaklarının incelenmesi, sentetik veri üretimi, pilot deneme
-- [ ] Hafta 2: Ön işleme, OCR ve yüz tespit modülleri (YuNet karşılaştırması)
+- [x] Hafta 2: Ön işleme, OCR ve yüz tespit modülleri (YuNet karşılaştırması)
 - [ ] Hafta 3: Sınıflandırma ve maskeleme modülleri, değerlendirme
 - [ ] Hafta 4: Streamlit arayüzü ve final raporu
