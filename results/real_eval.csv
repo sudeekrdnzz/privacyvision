@@ -1,0 +1,17 @@
+subset,preprocess,class,TP,FP,FN,precision,recall,f1
+basili,clahe,email,4,0,0,1.0,1.0,1.0
+basili,clahe,face,3,0,0,1.0,1.0,1.0
+basili,clahe,phone,4,0,0,1.0,1.0,1.0
+basili,none,email,3,0,1,1.0,0.75,0.857
+basili,none,face,3,0,0,1.0,1.0,1.0
+basili,none,phone,3,0,1,1.0,0.75,0.857
+elyazisi,clahe,email,0,0,6,0.0,0.0,0.0
+elyazisi,clahe,phone,4,0,2,1.0,0.667,0.8
+elyazisi,none,email,0,0,6,0.0,0.0,0.0
+elyazisi,none,phone,2,0,4,1.0,0.333,0.5
+tümü,clahe,email,4,0,6,1.0,0.4,0.571
+tümü,clahe,face,3,0,0,1.0,1.0,1.0
+tümü,clahe,phone,8,0,2,1.0,0.8,0.889
+tümü,none,email,3,0,7,1.0,0.3,0.462
+tümü,none,face,3,0,0,1.0,1.0,1.0
+tümü,none,phone,5,0,5,1.0,0.5,0.667
