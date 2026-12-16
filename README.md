@@ -31,6 +31,8 @@ python -m pip install -r requirements.txt
 ```bash
 python src/generate_synthetic.py --n 60
 python src/pilot.py --limit 30
+python src/week2.py --limit 30
+python src/privacyvision.py --input data/real --out results/real
 ```
 
 Yapay üretilmiş yüz görselleri `data/faces/` klasörüne konmalıdır (depoya dahil değildir).
