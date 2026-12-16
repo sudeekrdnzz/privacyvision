@@ -54,7 +54,7 @@ def telefon():
 
 
 def eposta(ad, soyad):
-    ad, soyad = ad.lower().translate(TR_ASCII), soyad.lower().translate(TR_ASCII)
+    ad, soyad = ad.translate(TR_ASCII).lower(), soyad.translate(TR_ASCII).lower()  # önce ASCII: "İ".lower() birleşik nokta üretir
     kullanici = random.choice([f"{ad}.{soyad}", f"{ad}{soyad}{random.randint(1, 99)}",
                                f"{ad[0]}{soyad}", f"{ad}_{soyad}"])
     return f"{kullanici}@{random.choice(DOMAINLER)}"
