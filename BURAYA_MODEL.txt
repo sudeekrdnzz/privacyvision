@@ -1,0 +1,2 @@
+YuNet modelini bu klasöre koyun: face_detection_yunet_2023mar.onnx
+Kaynak: https://huggingface.co/opencv/face_detection_yunet (OpenCV Zoo, MIT lisansı)
