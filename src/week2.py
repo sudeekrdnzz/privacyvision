@@ -8,6 +8,7 @@ Hafta 2 deneyleri
 Kullanım:
     python src/week2.py --limit 30
     python src/week2.py --limit 30 --skip-text     (sadece yüz, hızlı)
+    python src/week2.py --limit 30 --skip-face --skip-mask --pre adaptive adaptive_x2
 Çıktılar: results/week2/face_compare.csv, text_compare.csv, leakage.csv, vis/, masked/
 """
 import argparse
@@ -99,11 +100,13 @@ def yuz_deneyi(veri, etiketler, kosullar, out):
     return dedektorler
 
 
-def metin_deneyi(veri, etiketler, kosullar, out, dil):
+def metin_deneyi(veri, etiketler, kosullar, out, dil, on_islemeler):
     satirlar = []
+    dosya_adi = "text_compare.csv" if on_islemeler == ["none", "clahe", "clahe_x2"] \
+        else "text_compare_" + "_".join(on_islemeler) + ".csv"
     print("\n=== METİN (TELEFON / E-POSTA) ===")
     for kosul in kosullar:
-        for on_isleme in preprocess.YONTEMLER:
+        for on_isleme in on_islemeler:
             sayac = {m: defaultdict(lambda: [0, 0, 0]) for m in ("basic", "robust")}
             for e in etiketler:
                 bgr = cv2.imread(str(veri / kosul / e["image"]))
@@ -120,7 +123,7 @@ def metin_deneyi(veri, etiketler, kosullar, out, dil):
                     satirlar.append([kosul, on_isleme, mod, s, tp, fp, fn, round(p, 3), round(r, 3), round(f1, 3)])
                     print(f"{kosul:13s} {on_isleme:9s} {mod:6s} {s:5s} TP={tp:3d} FP={fp:3d} FN={fn:3d} "
                           f"P={p:.2f} R={r:.2f} F1={f1:.2f}")
-    with open(out / "text_compare.csv", "w", newline="", encoding="utf-8") as fp_:
+    with open(out / dosya_adi, "w", newline="", encoding="utf-8") as fp_:
         w = csv.writer(fp_)
         w.writerow(["condition", "preprocess", "regex", "class", "TP", "FP", "FN", "precision", "recall", "f1"])
         w.writerows(satirlar)
@@ -178,6 +181,9 @@ def main():
     ap.add_argument("--out", default="results/week2")
     ap.add_argument("--skip-text", action="store_true")
     ap.add_argument("--skip-face", action="store_true")
+    ap.add_argument("--skip-mask", action="store_true", help="maskeleme örnekleri ve sızıntı testini atla")
+    ap.add_argument("--pre", nargs="+", default=["none", "clahe", "clahe_x2"],
+                    help="denenecek ön işlemeler: " + ", ".join(preprocess.YONTEMLER))
     a = ap.parse_args()
 
     veri, out = Path(a.data), Path(a.out)
@@ -189,10 +195,11 @@ def main():
 
     dedektorler = {} if a.skip_face else yuz_deneyi(veri, etiketler, a.conds, out)
     if not a.skip_text:
-        metin_deneyi(veri, etiketler, a.conds, out, dil)
+        metin_deneyi(veri, etiketler, a.conds, out, dil, a.pre)
     yuz = dedektorler.get("yunet") or dedektorler.get("haar")
-    maskeleme_ornekleri(veri, etiketler, out, dil, yuz)
-    sizinti_testi(veri, etiketler, out, dil)
+    if not a.skip_mask:
+        maskeleme_ornekleri(veri, etiketler, out, dil, yuz)
+        sizinti_testi(veri, etiketler, out, dil)
     print(f"\nBitti -> {out}")
 
 

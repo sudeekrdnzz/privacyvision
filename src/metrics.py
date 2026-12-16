@@ -18,11 +18,24 @@ def ioa(t, g):
     return ix * iy / alan if alan else 0.0
 
 
-def eslestir(tahmin, gercek, siniflar=("phone", "email", "face"), esik=0.5):
-    """-> {sinif: [TP, FP, FN]}"""
+def metin_kapsama(t, g):
+    """Elle çizilmiş metin kutuları için ölçüt (gerçek fotoğraflar).
+    Elle çizilen kutular satır yüksekliğinden daha uzun çizilir, OCR kutuları ise
+    harflere sıkı oturur; bu yüzden IoU düşük çıkar. Bu ölçütte tahmin kutusunun
+    büyük kısmı etiketin içinde olmalı VE etiketin yatay genişliğinin yeterli kısmını
+    kapsamalıdır (metnin yarısını kaçıran tespit kabul edilmez)."""
+    ix = max(0, min(t[2], g[2]) - max(t[0], g[0]))
+    genislik = g[2] - g[0]
+    return min(ioa(t, g), ix / genislik if genislik else 0.0)
+
+
+def eslestir(tahmin, gercek, siniflar=("phone", "email", "face"), esik=0.5, metin_olcut="iou"):
+    """-> {sinif: [TP, FP, FN]}
+    metin_olcut: "iou" (sentetik veri, kutular piksel hassasiyetinde) veya
+                 "kapsama" (gerçek fotoğraf, elle çizilmiş kutular)."""
     sonuc = defaultdict(lambda: [0, 0, 0])
     for s in siniflar:
-        olcut = ioa if s == "face" else iou
+        olcut = ioa if s == "face" else (iou if metin_olcut == "iou" else metin_kapsama)
         t = [d["bbox"] for d in tahmin if d["class"] == s]
         g = [d["bbox"] for d in gercek if d["class"] == s]
         kullanildi = set()
