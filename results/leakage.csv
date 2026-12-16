@@ -1,0 +1,4 @@
+method,total_text_pii,still_readable,leak_rate
+blur,105,4,0.038
+pixelate,105,4,0.038
+opaque,105,3,0.029
